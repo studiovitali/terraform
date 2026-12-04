@@ -1,6 +1,6 @@
-variable "zone_name" {
+variable "zone_id" {
   type        = string
-  description = "Apex domain of the Cloudflare zone (e.g. domain.tld)"
+  description = "Cloudflare zone ID the record belongs to"
 }
 
 variable "record_name" {
@@ -16,6 +16,12 @@ variable "record_type" {
 variable "record_value" {
   type        = string
   description = "Record content (IP address, target hostname, text)"
+}
+
+variable "priority" {
+  type        = number
+  description = "Priority for MX, SRV and URI records (ignored by other types)"
+  default     = null
 }
 
 variable "cloudflare_proxied" {
