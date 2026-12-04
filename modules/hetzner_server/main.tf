@@ -1,40 +1,26 @@
-terraform {
-  required_version = ">= 1.0.0"
-  required_providers {
-    hcloud = { source = "hetznercloud/hcloud", version = "~> 1.68.0" }
-  }
-}
-
-locals {
-  # single naming scheme - propagates everywhere
-  ssh_key_name  = "${var.project_name}-key"
-  firewall_name = "${var.project_name}-fw"
-}
-
-resource "hcloud_ssh_key" "this" {
-  name       = local.ssh_key_name
-  public_key = var.ssh_public_key
-}
-
-resource "hcloud_firewall" "this" {
-  name = local.firewall_name
-
-  dynamic "rule" {
-    for_each = var.firewall_rules
-    content {
-      direction  = rule.value.direction
-      protocol   = rule.value.protocol
-      port       = rule.value.port
-      source_ips = rule.value.source_ips
-    }
-  }
+resource "hcloud_primary_ip" "ipv4" {
+  name        = coalesce(var.primary_ip_name, "${var.name}-ipv4")
+  type        = "ipv4"
+  location    = var.hcloud_location
+  auto_delete = false
 }
 
 resource "hcloud_server" "this" {
-  name         = var.project_name
+  name         = var.name
   image        = var.hcloud_image
   server_type  = var.hcloud_server_type
   location     = var.hcloud_location
   user_data    = var.init_user_data
-  firewall_ids = [hcloud_firewall.this.id]
+  firewall_ids = [var.firewall_id]
+  ssh_keys     = [var.ssh_key_id]
+
+  public_net {
+    ipv4_enabled = true
+    ipv4         = hcloud_primary_ip.ipv4.id
+    ipv6_enabled = true
+  }
+
+  lifecycle {
+    ignore_changes = [user_data, ssh_keys]
+  }
 }

@@ -1,11 +1,16 @@
-variable "project_name" {
+variable "name" {
   type        = string
-  description = "Project / host name"
+  description = "Unique host name"
 }
 
-variable "ssh_public_key" {
-  type        = string
-  description = "Public SSH key to manage the host"
+variable "ssh_key_id" {
+  type        = number
+  description = "ID of the shared Hetzner SSH key"
+}
+
+variable "firewall_id" {
+  type        = number
+  description = "ID of the shared Hetzner firewall"
 }
 
 variable "hcloud_server_type" {
@@ -27,19 +32,14 @@ variable "hcloud_location" {
   }
 }
 
+variable "primary_ip_name" {
+  type        = string
+  description = "Stable name for the reserved primary IPv4. Defaults to <name>-ipv4."
+  default     = null
+}
+
 variable "init_user_data" {
   type        = string
   description = "Pre-rendered cloud-init user data (optional)"
   default     = null
-}
-
-variable "firewall_rules" {
-  type = list(object({
-    direction  = string
-    protocol   = string
-    port       = string
-    source_ips = list(string)
-  }))
-  description = "Firewall rules applied to the host"
-  default = []
 }
