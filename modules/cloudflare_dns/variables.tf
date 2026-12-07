@@ -3,17 +3,17 @@ variable "zone_id" {
   description = "Cloudflare zone ID the record belongs to"
 }
 
-variable "record_name" {
+variable "name" {
   type        = string
-  description = "Subdomain label to create the record for (e.g. sub → sub.domain.tld)"
+  description = "DNS record name (e.g. sub → sub.domain.tld; @ for the apex)"
 }
 
-variable "record_type" {
+variable "type" {
   type        = string
-  description = "DNS record type: A, AAAA, CNAME, MX, TXT"
+  description = "DNS record type (e.g. A, AAAA, CNAME, MX, TXT)"
 }
 
-variable "record_value" {
+variable "value" {
   type        = string
   description = "Record content (IP address, target hostname, text)"
 }
@@ -21,21 +21,19 @@ variable "record_value" {
 variable "priority" {
   type        = number
   description = "Priority for MX, SRV and URI records (ignored by other types)"
-  default     = null
 }
 
-variable "cloudflare_proxied" {
+variable "proxied" {
   type        = bool
   description = "Route through the Cloudflare proxy (orange cloud)"
-  default     = true
 }
 
-variable "record_ttl" {
+variable "ttl" {
   type        = number
   description = "TTL in seconds (ignored when proxied)"
-  default     = 3600
+
   validation {
-    condition     = var.record_ttl >= 60 && var.record_ttl <= 86400
+    condition     = var.ttl >= 60 && var.ttl <= 86400
     error_message = "ttl must be between 60 and 86400 seconds"
   }
 }

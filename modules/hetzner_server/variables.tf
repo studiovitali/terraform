@@ -13,21 +13,21 @@ variable "firewall_id" {
   description = "ID of the shared Hetzner firewall"
 }
 
-variable "hcloud_server_type" {
+variable "server_type" {
   type        = string
   description = "Hetzner server type (e.g. cx22)"
 }
 
-variable "hcloud_image" {
+variable "image" {
   type        = string
   description = "OS image to boot (e.g. debian-13)"
 }
 
-variable "hcloud_location" {
+variable "location" {
   type        = string
   description = "Hetzner location (fsn1, nbg1, hel1, ash1)"
   validation {
-    condition     = contains(["fsn1", "nbg1", "hel1", "ash1"], var.hcloud_location)
+    condition     = contains(["fsn1", "nbg1", "hel1", "ash1"], var.location)
     error_message = "location must be one of fsn1, nbg1, hel1, ash1"
   }
 }
@@ -35,11 +35,9 @@ variable "hcloud_location" {
 variable "primary_ip_name" {
   type        = string
   description = "Stable name for the reserved primary IPv4. Defaults to <name>-ipv4."
-  default     = null
 }
 
-variable "init_user_data" {
+variable "user_data" {
   type        = string
   description = "Pre-rendered cloud-init user data (optional)"
-  default     = null
 }
