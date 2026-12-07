@@ -1,10 +1,3 @@
-resource "hcloud_primary_ip" "ipv4" {
-  name        = coalesce(var.primary_ip_name, "${var.name}-ipv4")
-  type        = "ipv4"
-  location    = var.location
-  auto_delete = false
-}
-
 resource "hcloud_server" "this" {
   name         = var.name
   image        = var.image
@@ -16,7 +9,6 @@ resource "hcloud_server" "this" {
 
   public_net {
     ipv4_enabled = true
-    ipv4         = hcloud_primary_ip.ipv4.id
     ipv6_enabled = true
   }
 

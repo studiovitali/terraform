@@ -32,11 +32,6 @@ variable "location" {
   }
 }
 
-variable "primary_ip_name" {
-  type        = string
-  description = "Stable name for the reserved primary IPv4. Defaults to <name>-ipv4."
-}
-
 variable "user_data" {
   type        = string
   description = "Pre-rendered cloud-init user data (optional)"
