@@ -8,9 +8,14 @@ variable "ssh_key_id" {
   description = "ID of the shared Hetzner SSH key"
 }
 
-variable "firewall_id" {
-  type        = number
-  description = "ID of the shared Hetzner firewall"
+variable "firewall_ids" {
+  type        = list(number)
+  description = "IDs of the Hetzner firewalls to attach"
+
+  validation {
+    condition     = length(var.firewall_ids) > 0
+    error_message = "At least one firewall ID is required."
+  }
 }
 
 variable "server_type" {
